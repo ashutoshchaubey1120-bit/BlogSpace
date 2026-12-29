@@ -1,142 +1,111 @@
-import { Link } from 'react-router-dom'
-import Logo from '../Logo'
+import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
+import Container from "../container/Container";
+import Logo from "../Logo";
 
 function Footer() {
+  const authStatus = useSelector((state) => state.auth.status);
+
   return (
-    <section className="relative overflow-hidden py-10 bg-gray-400 border border-t-2 border-t-black">
-            <div className="relative z-10 mx-auto max-w-7xl px-4">
-                <div className="-m-6 flex flex-wrap">
-                    <div className="w-full p-6 md:w-1/2 lg:w-5/12">
-                        <div className="flex h-full flex-col justify-between">
-                            <div className="mb-4 inline-flex items-center">
-                                <Logo width="100px" />
-                            </div>
-                            <div>
-                                <p className="text-sm text-gray-600">
-                                    &copy; Copyright 2023. All Rights Reserved by DevUI.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="w-full p-6 md:w-1/2 lg:w-2/12">
-                        <div className="h-full">
-                            <h3 className="tracking-px mb-9  text-xs font-semibold uppercase text-gray-500">
-                                Company
-                            </h3>
-                            <ul>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Features
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Pricing
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Affiliate Program
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Press Kit
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div className="w-full p-6 md:w-1/2 lg:w-2/12">
-                        <div className="h-full">
-                            <h3 className="tracking-px mb-9  text-xs font-semibold uppercase text-gray-500">
-                                Support
-                            </h3>
-                            <ul>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Account
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Help
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Contact Us
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Customer Support
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div className="w-full p-6 md:w-1/2 lg:w-3/12">
-                        <div className="h-full">
-                            <h3 className="tracking-px mb-9  text-xs font-semibold uppercase text-gray-500">
-                                Legals
-                            </h3>
-                            <ul>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Terms &amp; Conditions
-                                    </Link>
-                                </li>
-                                <li className="mb-4">
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Privacy Policy
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        className=" text-base font-medium text-gray-900 hover:text-gray-700"
-                                        to="/"
-                                    >
-                                        Licensing
-                                    </Link>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-  )
+    <footer className="bg-white border-t border-[#E5E5E5] mt-16">
+      <Container className="py-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+          {/* Branding */}
+          <div className="sm:col-span-2">
+            <Link to="/" className="inline-block mb-3">
+              <Logo />
+            </Link>
+            <p className="text-sm text-[#737373] leading-relaxed max-w-sm">
+              An editorial publishing space for thoughtful writers and curious
+              readers. Share stories, technical deep-dives, and ideas with
+              clarity.
+            </p>
+          </div>
+
+          {/* Navigation */}
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#737373] mb-4">
+              Explore
+            </h3>
+            <ul className="space-y-2.5 text-sm">
+              <li>
+                <Link
+                  to="/"
+                  className="text-[#171717] hover:text-[#635BFF] transition-colors"
+                >
+                  Home
+                </Link>
+              </li>
+              {authStatus && (
+                <>
+                  <li>
+                    <Link
+                      to="/all-posts"
+                      className="text-[#171717] hover:text-[#635BFF] transition-colors"
+                    >
+                      All Posts
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/my-posts"
+                      className="text-[#171717] hover:text-[#635BFF] transition-colors"
+                    >
+                      My Posts
+                    </Link>
+                  </li>
+                </>
+              )}
+            </ul>
+          </div>
+
+          {/* Account / Writing */}
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#737373] mb-4">
+              {authStatus ? "Publishing" : "Account"}
+            </h3>
+            <ul className="space-y-2.5 text-sm">
+              {authStatus ? (
+                <li>
+                  <Link
+                    to="/add-post"
+                    className="text-[#171717] hover:text-[#635BFF] transition-colors"
+                  >
+                    Write a Post
+                  </Link>
+                </li>
+              ) : (
+                <>
+                  <li>
+                    <Link
+                      to="/login"
+                      className="text-[#171717] hover:text-[#635BFF] transition-colors"
+                    >
+                      Login
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/signup"
+                      className="text-[#171717] hover:text-[#635BFF] transition-colors"
+                    >
+                      Create Account
+                    </Link>
+                  </li>
+                </>
+              )}
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom bar */}
+        <div className="border-t border-[#E5E5E5] mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#737373]">
+          <p>&copy; {new Date().getFullYear()} BlogSpace. All rights reserved.</p>
+          <p>Crafted for clean, distraction-free publishing.</p>
+        </div>
+      </Container>
+    </footer>
+  );
 }
 
-export default Footer
+export default Footer;

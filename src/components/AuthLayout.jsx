@@ -1,31 +1,37 @@
-import { useEffect, useState } from 'react'
-import { useSelector } from 'react-redux'
-import { useNavigate } from 'react-router-dom'
 
-export default function Protected({ children, authentication = true }) {
+import { useSelector } from "react-redux";
+import { Navigate, useLocation } from "react-router-dom";
 
-    const navigate = useNavigate()
-    const [loader, setLoader] = useState(true)
-    const authStatus = useSelector(state => state.auth.status)
+function getSafeRedirectPath(from) {
+    return typeof from === "string" &&
+        from.startsWith("/") &&
+        !from.startsWith("//")
+        ? from
+        : "/";
+}
 
-    useEffect(() => {
-        //TODO: make it more easy to understand
+export default function AuthLayout({ children, authentication = true }) {
+    const authStatus = useSelector((state) => state.auth.status);
+    const location = useLocation();
 
-        // if (authStatus ===true){
-        //     navigate("/")
-        // } else if (authStatus === false) {
-        //     navigate("/login")
-        // }
+    if (authentication && !authStatus) {
+        return (
+            <Navigate
+                to="/login"
+                state={{ from: `${location.pathname}${location.search}` }}
+                replace
+            />
+        );
+    }
 
-        //let authValue = authStatus === true ? true : false
+    if (!authentication && authStatus) {
+        return (
+            <Navigate
+                to={getSafeRedirectPath(location.state?.from)}
+                replace
+            />
+        );
+    }
 
-        if (authentication && authStatus !== authentication) {
-            navigate("/login")
-        } else if (!authentication && authStatus !== authentication) {
-            navigate("/")
-        }
-        setLoader(false)
-    }, [authStatus, navigate, authentication])
-
-    return loader ? <h1>Loading...</h1> : <>{children}</>
+    return <>{children}</>;
 }
